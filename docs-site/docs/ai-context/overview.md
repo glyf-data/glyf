@@ -1,3 +1,9 @@
+---
+title: "Using AI Coding Assistants with glyf"
+sidebar_label: "AI Assistants"
+description: "How AI coding assistants and agents write glyf charts and dashboards: the files to read, the workflow to follow, and the guardrails to keep."
+---
+
 # AI Assistants
 
 An agent that speaks the Model Context Protocol can use the project directly

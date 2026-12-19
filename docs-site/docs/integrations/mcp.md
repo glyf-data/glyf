@@ -1,3 +1,9 @@
+---
+title: "MCP Server for AI Agents"
+sidebar_label: "MCP Server"
+description: "glyf mcp serves a project over the Model Context Protocol, so an AI agent can list charts, read their specs, trace model changes and validate edits."
+---
+
 # MCP Server
 
 `glyf mcp` serves a project to an AI agent over the

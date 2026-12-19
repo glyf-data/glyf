@@ -1,3 +1,9 @@
+---
+title: "KPI Tile from SQL"
+sidebar_label: "KPI"
+description: "Show one headline number as a KPI tile in a glyf dashboard, with its change against a comparison value, defined in SQL."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # KPI

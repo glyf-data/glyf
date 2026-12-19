@@ -1,3 +1,9 @@
+---
+title: "Install glyf"
+sidebar_label: "Installation"
+description: "Install glyf from PyPI as glyf-core with uv, Homebrew or the install script. Prebuilt wheels for Linux, macOS and Windows; extras for Trino, Snowflake and BigQuery."
+---
+
 # Installation
 
 `glyf` is published on PyPI as **`glyf-core`**. The package installs the `glyf`

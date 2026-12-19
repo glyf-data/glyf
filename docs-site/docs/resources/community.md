@@ -1,3 +1,9 @@
+---
+title: "glyf Community"
+sidebar_label: "Community"
+description: "Join the glyf community on GitHub Discussions: ask questions, show what you built, and help decide what comes next."
+---
+
 import Link from '@docusaurus/Link';
 
 # Community

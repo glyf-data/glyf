@@ -1,3 +1,9 @@
+---
+title: "Visual Diff: review chart changes in pull requests"
+sidebar_label: "Visual Diff"
+description: "glyf diff compares this build's charts with an earlier build's and reports which charts changed, how much, and why, so a reviewer sees what a dbt change did."
+---
+
 # Visual Diff
 
 `glyf diff` compares the charts of this build with the charts of an earlier

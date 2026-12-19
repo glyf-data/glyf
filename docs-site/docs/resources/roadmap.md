@@ -1,3 +1,9 @@
+---
+title: "glyf Roadmap"
+sidebar_label: "Roadmap"
+description: "What is coming to glyf, what is being considered, and what has shipped, in priority order."
+---
+
 import Link from '@docusaurus/Link';
 
 # Roadmap

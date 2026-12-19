@@ -1,3 +1,7 @@
+---
+description: "Which Looker dashboards suit glyf, and a step-by-step workflow for moving them to static, version-controlled dashboards built from dbt models."
+---
+
 # Migrating from Looker
 
 Use this page to decide which Looker dashboard ideas are good candidates for glyf.

@@ -1,3 +1,9 @@
+---
+title: "Dashboard YAML Reference"
+sidebar_label: "Dashboard YAML"
+description: "The glyf dashboard specification: the YAML fields for titles, summary tiles, sections, layout, filters and macros, with the values each accepts."
+---
+
 # Dashboard YAML
 
 Dashboard configs live in `dashboards/`.

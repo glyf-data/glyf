@@ -1,3 +1,9 @@
+---
+title: "Table Chart from SQL"
+sidebar_label: "Table"
+description: "Show query rows as a sortable table in a glyf dashboard, one column per listed column, for when the exact values matter."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Table

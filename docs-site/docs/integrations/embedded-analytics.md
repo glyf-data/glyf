@@ -1,3 +1,9 @@
+---
+title: "Embedded Analytics: charts inside your app"
+sidebar_label: "Embedded Analytics"
+description: "Show charts built by glyf inside your own product with @glyf-data/embed or @glyf-data/react, reading the bundle.json a build exports."
+---
+
 # Embedded Analytics
 
 Use this when a product application should show charts built by the same

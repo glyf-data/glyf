@@ -1,0 +1,11 @@
+# glyf is open source and its docs are meant to be found, read and quoted:
+# by search engines, and by AI assistants that answer questions about it.
+#
+# Note: if Cloudflare's "managed robots.txt" is switched on for the domain,
+# Cloudflare puts its own rules in front of these, and those can block AI
+# crawlers. Check https://glyfdata.com/robots.txt after a deploy.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://glyfdata.com/sitemap.xml

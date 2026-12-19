@@ -1,3 +1,9 @@
+---
+title: "Histogram from SQL"
+sidebar_label: "Histogram"
+description: "Draw a histogram from SQL with glyf: rows counted into bins of x and stacked by color, to show the shape of a distribution."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Histogram

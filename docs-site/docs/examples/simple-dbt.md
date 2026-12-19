@@ -1,3 +1,9 @@
+---
+title: "Example: Simple dbt Dashboard"
+sidebar_label: "Simple dbt"
+description: "The smallest useful glyf project: a dbt project with a few models, charts and an executive dashboard, for learning the core workflow."
+---
+
 import Link from '@docusaurus/Link';
 
 # Simple dbt

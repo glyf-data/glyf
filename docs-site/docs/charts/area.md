@@ -1,3 +1,9 @@
+---
+title: "Area Chart from SQL"
+sidebar_label: "Area"
+description: "Draw a stacked area chart from a SQL query or dbt model with glyf, showing volume and its make-up over time. Example .ggsql file and rendered output."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Area

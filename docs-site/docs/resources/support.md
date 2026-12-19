@@ -1,3 +1,9 @@
+---
+title: "Get Help with glyf"
+sidebar_label: "Support"
+description: "Where to ask a question about glyf, report a bug, propose a feature or report a security problem, and what to check before you ask."
+---
+
 # Support
 
 Where to take a question, and what to check before you ask it.

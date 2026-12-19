@@ -1,3 +1,9 @@
+---
+title: "Heatmap from SQL"
+sidebar_label: "Heatmap"
+description: "Draw a heatmap from SQL with glyf: one cell per x and y pair, shaded by a value, to show patterns across two categories at once."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Heatmap

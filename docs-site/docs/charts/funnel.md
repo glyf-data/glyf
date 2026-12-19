@@ -1,3 +1,9 @@
+---
+title: "Funnel Chart from SQL"
+sidebar_label: "Funnel"
+description: "Draw a funnel chart from SQL with glyf: one centred bar per step, showing how many reach each step of a process and how many drop out."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Funnel

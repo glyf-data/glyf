@@ -1,3 +1,9 @@
+---
+title: "glyf.yml Configuration Reference"
+sidebar_label: "Configuration"
+description: "Every glyf.yml key and its default: paths, execution backend and warehouse targets, render limits, downsampling, export and provenance."
+---
+
 # Configuration
 
 `glyf.yml` is optional. When it is missing every key below takes its default.

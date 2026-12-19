@@ -1,3 +1,9 @@
+---
+title: "What is glyf? Charts and dashboards as code for dbt"
+sidebar_label: "glyf"
+description: "glyf is an open-source build tool that turns SQL chart files and dashboard YAML in a dbt project into static, reviewable charts and dashboards. No BI server."
+---
+
 import Link from '@docusaurus/Link';
 
 # glyf

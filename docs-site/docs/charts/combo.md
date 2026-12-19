@@ -1,3 +1,9 @@
+---
+title: "Combo Chart (Bar and Line, Dual Axis) from SQL"
+sidebar_label: "Combo"
+description: "Draw a combo chart with glyf: bars of one measure on the left axis and a line of another on the right, over the same x. Example .ggsql file and output."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Combo

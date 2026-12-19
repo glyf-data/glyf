@@ -1,3 +1,9 @@
+---
+title: "Example: Finance Metrics Dashboard from dbt"
+sidebar_label: "Finance Metrics"
+description: "A finance dashboard built with glyf from dbt models: bookings, expenses, gross margin and collections over twelve months."
+---
+
 import Link from '@docusaurus/Link';
 
 # Finance Metrics

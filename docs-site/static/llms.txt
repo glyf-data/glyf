@@ -1,93 +1,96 @@
 # glyf
 
-> An open-source visualisation build tool for data pipelines: .ggsql chart files and dashboard YAML beside a dbt project, rendered by a CLI into static dashboards.
+> glyf is an open-source (Apache 2.0) build tool for charts and dashboards as code. Charts are .ggsql files (a SQL query, then VISUALISE / DRAW / LABEL lines) and dashboards are YAML, kept beside a dbt project. `glyf build` resolves dbt ref() and source() from target/manifest.json, runs the chart SQL, and writes static HTML dashboards, PNG and SVG charts, and a bundle.json for embedding charts in other apps. It never runs dbt and needs no server.
 
-glyf reads dbt artifacts (target/manifest.json) to resolve ref() and source(), executes chart SQL with DuckDB, renders charts with Altair, and writes static HTML dashboards. It never runs dbt and needs no server.
+- Pronounced like "glyph". PyPI distribution: glyf-core. Command: glyf. Repository: https://github.com/glyf-data/glyf
+- Chart SQL runs on DuckDB by default, or through the dbt profile on Trino, Snowflake or BigQuery (extras glyf-core[trino], [snowflake], [bigquery]).
+- Sixteen chart types: line, bar, area, combo, funnel, waterfall, scatter, pie, histogram, boxplot, heatmap, table, kpi, map, sankey, treemap.
+- Full documentation as one markdown file: https://glyfdata.com/llms-full.txt
 
-Install (PyPI distribution glyf-core, command glyf):
+## Get started
+
+- [Overview](https://glyfdata.com/docs/intro/): what glyf is and who it is for
+- [Installation](https://glyfdata.com/docs/get-started/installation/): uv, Homebrew, install script; prebuilt wheels for Linux, macOS, Windows
+- [Quickstart](https://glyfdata.com/docs/get-started/quickstart/): add glyf to an existing dbt project
+- [Project structure](https://glyfdata.com/docs/get-started/project-structure/): glyf.yml, visualisations/, dashboards/, target/glyf/
+- [FAQ](https://glyfdata.com/docs/resources/faq/): short answers to common questions
+
+## Charts
+
+- [All chart types](https://glyfdata.com/docs/charts/): every chart type with its .ggsql source
+- [Chart syntax (.ggsql)](https://glyfdata.com/docs/guides/visualisation-syntax/): VISUALISE roles, DRAW types, LABEL, CONFIG, INTERACT, small multiples (facet)
+
+## Guides
+
+- [Dashboard YAML](https://glyfdata.com/docs/guides/dashboard-yaml/): the dashboard specification
+- [Dashboard macros](https://glyfdata.com/docs/guides/dashboard-macros/): Python functions called from dashboard YAML
+- [dbt integration](https://glyfdata.com/docs/guides/dbt-integration/): manifest, ref() and source(), lineage
+- [Visual diff](https://glyfdata.com/docs/guides/visual-diff/): `glyf diff`, what changed in the charts between two builds
+- [What a published site exposes](https://glyfdata.com/docs/guides/data-exposure/): data protection controls
+- [Where to run builds](https://glyfdata.com/docs/guides/where-to-run-builds/): data movement, per-audience builds
+- [CI/CD](https://glyfdata.com/docs/guides/ci-cd/): build and publish in a pipeline
+
+## Reference
+
+- [CLI reference](https://glyfdata.com/docs/reference/cli/)
+- [Configuration (glyf.yml)](https://glyfdata.com/docs/reference/configuration/)
+- [bundle.json manifest](https://glyfdata.com/docs/reference/bundle/)
+
+## Integrations
+
+- [GitHub Actions](https://glyfdata.com/docs/integrations/github-actions/)
+- [Static hosting](https://glyfdata.com/docs/integrations/static-hosting/)
+- [Embedded analytics](https://glyfdata.com/docs/integrations/embedded-analytics/): @glyf-data/embed and @glyf-data/react on npm
+- [MCP server](https://glyfdata.com/docs/integrations/mcp/): `glyf mcp` for AI agents
+- [AI assistants](https://glyfdata.com/docs/ai-context/overview/): how a coding assistant should work in a glyf project
+- [Migrating from Looker](https://glyfdata.com/docs/migrations/looker/)
+
+## Examples
+
+- [Examples gallery](https://glyfdata.com/docs/examples/gallery/)
+- [Executive dashboard (simple dbt)](https://glyfdata.com/dashboards/simple-dbt/dashboards/executive.html)
+- [Sales dashboard](https://glyfdata.com/dashboards/sales-dashboard/dashboards/sales.html)
+- [Product analytics dashboard](https://glyfdata.com/dashboards/product-analytics/dashboards/product.html)
+- [Finance metrics dashboard](https://glyfdata.com/dashboards/finance-metrics/dashboards/finance.html)
+
+## For coding assistants
+
+Core workflow, from the dbt project root:
 
 ```bash
 uv tool install glyf-core
-glyf --version
+dbt build      # produces target/manifest.json and the relations
+glyf init      # first time only: glyf.yml, visualisations/, dashboards/, a starter chart
+glyf doctor    # check artifacts, refs and dependencies
+glyf build     # validate + render + dashboard + export
+glyf serve     # preview target/glyf/site locally
 ```
 
-Or, on macOS and Linux:
+A chart file, visualisations/revenue_by_month.ggsql:
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/glyf-data/glyf/main/install.sh | sh
+```sql
+SELECT month, region, sum(revenue) AS revenue
+FROM {{ ref('fct_orders') }}
+GROUP BY 1, 2
+VISUALISE month AS x, revenue AS y, region AS color
+DRAW bar
+LABEL title => 'Revenue by month'
+INTERACT tooltip
 ```
 
-Docs (all paths relative to the docs site root):
+Steps:
 
-- Overview: /docs/intro
-- Installation: /docs/get-started/installation
-- Quickstart: /docs/get-started/quickstart
-- Project structure: /docs/get-started/project-structure
-- Visualisation syntax (.ggsql): /docs/guides/visualisation-syntax
-- Dashboard YAML: /docs/guides/dashboard-yaml
-- Dashboard macros: /docs/guides/dashboard-macros
-- dbt integration: /docs/guides/dbt-integration
-- CI/CD: /docs/guides/ci-cd
-- CLI reference: /docs/reference/cli
-- Configuration reference (glyf.yml): /docs/reference/configuration
-- GitHub Actions: /docs/integrations/github-actions
-- Static hosting: /docs/integrations/static-hosting
-- Embedded analytics (bundle.json): /docs/integrations/embedded-analytics
-- Examples gallery: /docs/examples/gallery
-- Troubleshooting: /docs/resources/troubleshooting
-- Roadmap: /docs/resources/roadmap
-- AI assistants: /docs/ai-context/overview
-- Migrating from Looker: /docs/migrations/looker
-
-Rendered example dashboards:
-
-- /dashboards/simple-dbt/dashboards/executive.html
-- /dashboards/sales-dashboard/dashboards/sales.html
-- /dashboards/product-analytics/dashboards/product.html
-- /dashboards/finance-metrics/dashboards/finance.html
-
-Key project files:
-
-- dbt_project.yml: dbt project definition.
-- glyf.yml: glyf paths, execution, render, and dashboard config (optional; defaults apply).
-- models/: dbt SQL models.
-- target/manifest.json: dbt artifact used to resolve ref() and source().
-- visualisations/*.ggsql: chart SQL followed by VISUALISE, DRAW, LABEL, CONFIG, and INTERACT directives.
-- dashboards/*.yml: dashboard definitions; dashboards/macros.py: optional project-local macros.
-- target/glyf/: compiled SQL, chart artifacts, dashboards, bundle.json, and the exported site/.
-
-Scaffold:
-
-```bash
-glyf init          # from the dbt project root: glyf.yml, visualisations/, dashboards/, one starter chart and dashboard
-glyf init --clean  # replace the starter chart and dashboard files, keep glyf.yml
-```
-
-Core workflow:
-
-```bash
-dbt build     # produce target/manifest.json and the relations
-glyf doctor   # check artifacts, refs, and dependencies
-glyf build    # validate + render + dashboard + export, in one step
-glyf serve    # preview target/glyf/site locally
-```
-
-Step-by-step equivalents of build: glyf validate, glyf render, glyf dashboard, glyf export [--clean --zip]. Every command accepts --project-dir path/to/dbt_project and --config path/to/glyf.yml.
-
-Chart syntax: SQL, then VISUALISE <col> AS x, <col> AS y[, <col> AS color]; DRAW line|bar|scatter|area|pie; LABEL title|subtitle|x_title|y_title => "..."; CONFIG width|height => <int>; INTERACT tooltip, zoom, legend_filter (legend_filter needs a color mapping).
-
-Assistant workflow:
-
-1. If visualisations/ or dashboards/ are missing, suggest glyf init.
-2. Read dbt_project.yml, glyf.yml, models/, target/manifest.json, visualisations/, and dashboards/.
+1. If visualisations/ or dashboards/ are missing, run glyf init.
+2. Read dbt_project.yml, glyf.yml, models/, target/manifest.json, visualisations/ and dashboards/.
 3. Create or update a .ggsql file under visualisations/ using an existing model name and ref().
-4. Add the chart name (the filename stem) to a dashboard YAML under dashboards/.
+4. Add the chart name (the file name without .ggsql) to a dashboard YAML under dashboards/.
 5. Run glyf doctor and glyf build.
 6. Report changed files, validation results, and anything that needs human review.
 
 Guardrails:
 
 - Do not edit dbt models unless asked.
-- Use only the directives, chart types, and interactions listed above.
+- Use only the directives, roles, chart types and interactions in the chart syntax guide; anything else fails validation.
 - Preserve existing dashboard YAML unless the change requires an update.
-- Report unresolved refs, a missing target/manifest.json, missing chart files, and DuckDB execution errors directly.
+- Report unresolved refs, a missing target/manifest.json, missing chart files and SQL execution errors directly.
+- If the agent speaks MCP, prefer `glyf mcp` (needs the extra: glyf-core[mcp]).

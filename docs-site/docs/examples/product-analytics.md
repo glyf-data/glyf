@@ -1,3 +1,9 @@
+---
+title: "Example: Product Analytics Dashboard from dbt"
+sidebar_label: "Product Analytics"
+description: "A product analytics dashboard built with glyf from dbt models: usage, activation, sessions and funnels by plan."
+---
+
 import Link from '@docusaurus/Link';
 
 # Product Analytics

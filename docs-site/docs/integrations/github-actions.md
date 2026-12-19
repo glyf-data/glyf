@@ -1,3 +1,9 @@
+---
+title: "Build Dashboards with GitHub Actions"
+sidebar_label: "GitHub Actions"
+description: "A GitHub Actions workflow that runs dbt and glyf build, then uploads or publishes the static dashboard site."
+---
+
 # GitHub Actions
 
 This repository includes a dashboard build example at:

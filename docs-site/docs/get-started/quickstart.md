@@ -1,3 +1,9 @@
+---
+title: "glyf Quickstart: your first chart from a dbt model"
+sidebar_label: "Quickstart"
+description: "Add glyf to an existing dbt project in a few minutes: install, run glyf init, point the starter chart at a model, and build a static dashboard."
+---
+
 # Quickstart
 
 *Glyf is pronounced like **"glyph"**. \

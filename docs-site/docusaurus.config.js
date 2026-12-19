@@ -14,6 +14,46 @@ const config = {
 
   url: siteUrl,
   baseUrl,
+  // Cloudflare Pages serves every page at its folder URL and 308-redirects
+  // /docs/intro to /docs/intro/. Links, canonical tags and the sitemap must use
+  // that final URL, or search engines find a redirect behind every entry.
+  trailingSlash: true,
+
+  plugins: [require.resolve('./plugins/llms-full.js')],
+
+  // Who makes the site and what it is, for search engines and AI answer
+  // engines. The landing page adds the software itself (src/pages/index.js).
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {type: 'application/ld+json'},
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Organization',
+            '@id': `${siteUrl}/#organization`,
+            name: 'Glyf',
+            url: `${siteUrl}/`,
+            logo: `${siteUrl}/img/glyf-logo-v2.png`,
+            sameAs: [
+              'https://github.com/glyf-data',
+              'https://github.com/glyf-data/glyf',
+              'https://pypi.org/project/glyf-core/',
+              'https://www.npmjs.com/org/glyf-data',
+            ],
+          },
+          {
+            '@type': 'WebSite',
+            '@id': `${siteUrl}/#website`,
+            name: 'Glyf',
+            url: `${siteUrl}/`,
+            publisher: {'@id': `${siteUrl}/#organization`},
+          },
+        ],
+      }),
+    },
+  ],
 
   organizationName: 'glyf-data',
   projectName: 'glyf',

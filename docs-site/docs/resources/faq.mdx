@@ -1,0 +1,152 @@
+---
+title: "glyf FAQ: charts and dashboards as code for dbt"
+sidebar_label: "FAQ"
+description: "Answers to common questions about glyf: what it is, how it works with dbt, which warehouses and chart types it supports, where dashboards are hosted, and what it costs."
+---
+
+import Head from '@docusaurus/Head';
+
+export const faqs = [
+  ['What is glyf?',
+   'glyf is an open-source build tool for charts and dashboards. You write each chart as a SQL query followed by a few lines that say what to draw, in a .ggsql file, and lay charts out in dashboard YAML. glyf builds them into static HTML dashboards and PNG and SVG chart files, like any other build step in a data pipeline.'],
+  ['How is glyf pronounced?',
+   'Like "glyph". In typography a glyph is the visible form of a symbol; glyf is the visible form of a data pipeline.'],
+  ['Is glyf free and open source?',
+   'Yes. glyf is licensed under Apache 2.0 and developed in the open at github.com/glyf-data/glyf.'],
+  ['Does glyf run dbt?',
+   'No. glyf reads the artifact dbt already produced, target/manifest.json, to resolve ref() and source() and to show lineage. You run dbt as you do today; glyf runs after it.'],
+  ['Do I need dbt to use glyf?',
+   'Today, yes: glyf works beside a dbt project and reads its manifest. Chart SQL can query DuckDB directly or run through the dbt profile against a warehouse.'],
+  ['Which databases and warehouses does glyf support?',
+   'DuckDB by default. Through the dbt backend, glyf also runs chart SQL on Trino, Snowflake and BigQuery, each installed as an extra: glyf-core[trino], glyf-core[snowflake] or glyf-core[bigquery].'],
+  ['Which chart types does glyf support?',
+   'Sixteen: line, bar, area, combo, funnel, waterfall, scatter, pie, histogram, boxplot, heatmap, table, KPI, map, sankey and treemap. Line, bar, area, scatter and histogram charts can also be split into small multiples.'],
+  ['How do I install glyf?',
+   'Run "uv tool install glyf-core", use Homebrew with "brew install glyf" from the glyf-data/glyf tap, or run the install script with "curl -fsSL https://glyfdata.com/install.sh | sh". The PyPI package is called glyf-core; the command is glyf.'],
+  ['Is glyf a replacement for a BI tool like Looker or Tableau?',
+   'Not for everything. glyf builds static dashboards, so it suits stable metrics, recurring reports and client-ready pages that should be versioned and reviewed with the dbt models behind them. Ad-hoc exploration and live drill-down are better served by a BI tool.'],
+  ['Where can I host glyf dashboards?',
+   'Anywhere that serves static files: GitHub Pages, Cloudflare Pages, Netlify, S3-compatible storage, Azure Static Web Apps or an internal web server. There is no glyf server to run.'],
+  ['Can I show glyf charts inside my own application?',
+   'Yes. A build writes a bundle.json manifest, and the @glyf-data/embed and @glyf-data/react packages on npm draw the charts it lists inside your product.'],
+  ['How do I review a chart change in a pull request?',
+   'Run glyf diff. It compares the charts of this build with an earlier one and reports which charts changed, how much, and why, so a reviewer sees what a model change did to the dashboards and not only to the SQL.'],
+  ['Does a published glyf dashboard contain my data?',
+   'By default, yes: a static site holds the data behind its charts, so anyone who can open the site can read it. glyf has controls to limit what a build pulls and publishes; see the data protection guide before publishing.'],
+  ['Can AI agents work with glyf?',
+   'Yes. glyf mcp serves a project over the Model Context Protocol, so an agent can list charts, read their specs, see which charts a model change reaches, and validate an edit. Agents without MCP can read the plain files and run the CLI.'],
+];
+
+<Head>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(([q, a]) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: {'@type': 'Answer', text: a},
+      })),
+    })}
+  </script>
+</Head>
+
+# Frequently Asked Questions
+
+{/* The answers below are the readable copy of `faqs` above, which feeds the
+    FAQPage structured data. Change one, change the other. */}
+
+## What is glyf?
+
+glyf is an open-source build tool for charts and dashboards. You write each
+chart as a SQL query followed by a few lines that say what to draw, in a
+`.ggsql` file, and lay charts out in [dashboard YAML](../guides/dashboard-yaml.md).
+glyf builds them into static HTML dashboards and PNG and SVG chart
+files, like any other build step in a data pipeline.
+
+## How is glyf pronounced?
+
+Like "glyph". In typography a glyph is the visible form of a symbol; glyf is
+the visible form of a data pipeline.
+
+## Is glyf free and open source?
+
+Yes. glyf is licensed under Apache 2.0 and developed in the open at
+[github.com/glyf-data/glyf](https://github.com/glyf-data/glyf).
+
+## Does glyf run dbt?
+
+No. glyf reads the artifact dbt already produced, `target/manifest.json`, to
+resolve `ref()` and `source()` and to show lineage. You run dbt as you do
+today; glyf runs after it. See [dbt integration](../guides/dbt-integration.md).
+
+## Do I need dbt to use glyf?
+
+Today, yes: glyf works beside a dbt project and reads its manifest. Chart SQL
+can query DuckDB directly or run through the dbt profile against a warehouse.
+
+## Which databases and warehouses does glyf support?
+
+DuckDB by default. Through the dbt backend, glyf also runs chart SQL on Trino,
+Snowflake and BigQuery, each installed as an extra: `glyf-core[trino]`,
+`glyf-core[snowflake]` or `glyf-core[bigquery]`. See
+[configuration](../reference/configuration.md).
+
+## Which chart types does glyf support?
+
+Sixteen: line, bar, area, combo, funnel, waterfall, scatter, pie, histogram,
+boxplot, heatmap, table, KPI, map, sankey and treemap. Line, bar, area, scatter
+and histogram charts can also be split into small multiples. See
+[all charts](../charts/overview.md).
+
+## How do I install glyf?
+
+```bash
+uv tool install glyf-core
+```
+
+Or use Homebrew (`brew install glyf` from the `glyf-data/glyf` tap), or the
+install script: `curl -fsSL https://glyfdata.com/install.sh | sh`. The PyPI
+package is called `glyf-core`; the command is `glyf`. See
+[installation](../get-started/installation.md).
+
+## Is glyf a replacement for a BI tool like Looker or Tableau?
+
+Not for everything. glyf builds static dashboards, so it suits stable metrics,
+recurring reports and client-ready pages that should be versioned and reviewed
+with the dbt models behind them. Ad-hoc exploration and live drill-down are
+better served by a BI tool. See [migrating from Looker](../migrations/looker.md).
+
+## Where can I host glyf dashboards?
+
+Anywhere that serves static files: GitHub Pages, Cloudflare Pages, Netlify,
+S3-compatible storage, Azure Static Web Apps or an internal web server. There
+is no glyf server to run. See [static hosting](../integrations/static-hosting.md).
+
+## Can I show glyf charts inside my own application?
+
+Yes. A build writes a `bundle.json` manifest, and the `@glyf-data/embed` and
+`@glyf-data/react` packages on npm draw the charts it lists inside your
+product. See [embedded analytics](../integrations/embedded-analytics.md).
+
+## How do I review a chart change in a pull request?
+
+Run `glyf diff`. It compares the charts of this build with an earlier one and
+reports which charts changed, how much, and why, so a reviewer sees what a
+model change did to the dashboards and not only to the SQL. See
+[visual diff](../guides/visual-diff.md).
+
+## Does a published glyf dashboard contain my data?
+
+By default, yes: a static site holds the data behind its charts, so anyone who
+can open the site can read it. glyf has controls to limit what a build pulls
+and publishes; read [what a published site exposes](../guides/data-exposure.md)
+before publishing.
+
+## Can AI agents work with glyf?
+
+Yes. `glyf mcp` serves a project over the Model Context Protocol, so an agent
+can list charts, read their specs, see which charts a model change reaches,
+and validate an edit. Agents without MCP can read the plain files and run the
+CLI. See [MCP server](../integrations/mcp.md) and
+[AI assistants](../ai-context/overview.md).

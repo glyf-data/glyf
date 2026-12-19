@@ -1,3 +1,9 @@
+---
+title: "Troubleshooting glyf"
+sidebar_label: "Troubleshooting"
+description: "Fixes for common glyf errors: a missing manifest.json, unresolved ref() or source(), DuckDB errors, and charts that change between builds."
+---
+
 # Troubleshooting
 
 ## Missing `manifest.json`
