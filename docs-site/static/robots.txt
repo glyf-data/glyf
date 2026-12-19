@@ -5,7 +5,11 @@
 # Cloudflare puts its own rules in front of these, and those can block AI
 # crawlers. Check https://glyfdata.com/robots.txt after a deploy.
 
+# Content signals (contentsignals.org) say what the content may be used for:
+# search results, AI answers (ai-input) and AI training. All three: yes.
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://glyfdata.com/sitemap.xml
