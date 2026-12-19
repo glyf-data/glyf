@@ -1,3 +1,9 @@
+---
+title: "bundle.json Manifest Reference"
+sidebar_label: "Bundle Manifest"
+description: "The bundle.json manifest every glyf build writes: the dashboards and charts it produced and where their artifacts live, for apps that embed them."
+---
+
 # Bundle Manifest
 
 Every glyf build writes a JSON manifest that lists the dashboards and charts it

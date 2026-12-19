@@ -1,3 +1,9 @@
+---
+title: "glyf CLI Reference"
+sidebar_label: "CLI Reference"
+description: "Every glyf command and option: init, doctor, list, validate, impact, render, dashboard, export, build, serve, diff and mcp."
+---
+
 # CLI Reference
 
 The CLI entry point is:

@@ -1,3 +1,9 @@
+---
+title: "Map Chart (Choropleth and Points) from SQL"
+sidebar_label: "Map"
+description: "Draw a choropleth map or a point map from SQL with glyf: regions filled by a value, or places plotted by latitude and longitude."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Map

@@ -1,3 +1,9 @@
+---
+title: "CI/CD for Dashboards"
+sidebar_label: "CI/CD"
+description: "Build and publish glyf dashboards in CI: run dbt and glyf build in a pipeline, upload the static site, and review chart changes in pull requests."
+---
+
 # CI/CD
 
 `glyf` generates a static site from dbt artifacts and rendered chart outputs. The site in `target/glyf/site/` can be uploaded by any CI/CD system that can run Python commands.

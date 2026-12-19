@@ -1,3 +1,9 @@
+---
+title: "Host Dashboards on Any Static Host"
+sidebar_label: "Static Hosting"
+description: "Publish glyf dashboards to GitHub Pages, Cloudflare Pages, Netlify, S3, Azure Static Web Apps or any static file server."
+---
+
 # Static Hosting
 
 The exported dashboard site is static HTML plus chart artifacts. You can publish it anywhere that serves static files.

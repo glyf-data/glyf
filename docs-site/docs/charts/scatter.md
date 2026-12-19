@@ -1,3 +1,9 @@
+---
+title: "Scatter Plot from SQL"
+sidebar_label: "Scatter"
+description: "Draw a scatter plot from a SQL query or dbt model with glyf: one point per row, coloured by category. Example .ggsql file and rendered output."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Scatter

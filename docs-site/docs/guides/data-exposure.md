@@ -1,3 +1,9 @@
+---
+title: "Data Protection: what a published dashboard exposes"
+sidebar_label: "Data Exposure"
+description: "What a static glyf site contains, who can read it, and the controls glyf offers to limit the data that leaves the warehouse and the build."
+---
+
 # What a Published Site Exposes
 
 A glyf site is static files. There is no server between a reader and the

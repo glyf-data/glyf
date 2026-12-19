@@ -1,3 +1,9 @@
+---
+title: "Bar Chart from SQL"
+sidebar_label: "Bar"
+description: "Draw a bar chart from a SQL query or dbt model with glyf: one bar per x value, stacked by color. Example .ggsql file and rendered output."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Bar

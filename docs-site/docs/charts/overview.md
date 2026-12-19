@@ -1,6 +1,8 @@
 ---
 slug: /charts
 sidebar_label: All charts
+title: "Chart Types: 16 charts written in SQL"
+description: "Every chart type glyf draws from SQL: line, bar, area, combo, funnel, waterfall, scatter, pie, histogram, boxplot, heatmap, table, KPI, map, sankey and treemap."
 ---
 
 import ChartTypeCard from '@site/src/components/ChartTypeCard';

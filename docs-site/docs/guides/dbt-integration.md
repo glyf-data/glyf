@@ -1,3 +1,9 @@
+---
+title: "dbt Integration: ref(), source() and lineage"
+sidebar_label: "dbt Integration"
+description: "How glyf works with dbt: it reads target/manifest.json to resolve ref() and source(), shows lineage on dashboards, and never runs dbt itself."
+---
+
 # dbt Integration
 
 `glyf` integrates with dbt through artifacts rather than dbt internals.

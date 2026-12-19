@@ -1,3 +1,9 @@
+---
+title: "Box Plot from SQL"
+sidebar_label: "Boxplot"
+description: "Draw a box plot from SQL with glyf: the quartiles of y for each x value, with outliers as points, to compare spreads rather than averages."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Boxplot

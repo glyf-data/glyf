@@ -1,3 +1,9 @@
+---
+title: "Chart Syntax (.ggsql): VISUALISE, DRAW, LABEL"
+sidebar_label: "Visualisation Syntax"
+description: "The .ggsql chart format glyf uses: a SQL query, then VISUALISE, DRAW, LABEL, CONFIG and INTERACT lines. Roles, chart types, small multiples and interactions."
+---
+
 # Visualisation Syntax
 
 A `.ggsql` file contains SQL followed by a small chart block.

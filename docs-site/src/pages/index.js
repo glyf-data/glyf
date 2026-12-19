@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
+import Head from '@docusaurus/Head';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import '@glyf-data/embed/style.css';
 
@@ -1608,12 +1609,40 @@ function HomeBody() {
   );
 }
 
+// What Glyf is, for search engines and AI answer engines. No version number:
+// it would go stale between releases, and the package pages carry it.
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Glyf',
+  alternateName: 'glyf-core',
+  description:
+    'Open-source build tool that turns SQL chart files and dashboard YAML in a dbt project into static, reviewable charts and dashboards, or charts embedded in your own product.',
+  url: 'https://glyfdata.com/',
+  applicationCategory: 'DeveloperApplication',
+  applicationSubCategory: 'Data visualization',
+  operatingSystem: 'macOS, Linux, Windows',
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  isAccessibleForFree: true,
+  offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+  downloadUrl: 'https://pypi.org/project/glyf-core/',
+  installUrl: 'https://glyfdata.com/docs/get-started/installation/',
+  softwareHelp: 'https://glyfdata.com/docs/intro/',
+  sameAs: ['https://github.com/glyf-data/glyf', 'https://pypi.org/project/glyf-core/'],
+  publisher: {'@id': 'https://glyfdata.com/#organization'},
+  keywords:
+    'dbt, dashboards as code, charts as code, data visualization, analytics engineering, embedded analytics, static dashboards, SQL charts',
+};
+
 export default function Home() {
   return (
     <Layout
-      title="Build visualizations the way you build pipelines"
-      description="Glyf is an open source, code-first build step for defining, testing, and shipping charts and dashboards from your dbt models."
+      title="Open-source charts and dashboards as code for dbt"
+      description="Glyf is an open-source build step for dbt: write charts in SQL, lay out dashboards in YAML, review changes in pull requests, and publish static dashboards or embed charts in your app."
     >
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(softwareJsonLd)}</script>
+      </Head>
       <HomeBody />
     </Layout>
   );

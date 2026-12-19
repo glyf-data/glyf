@@ -1,3 +1,7 @@
+---
+description: "Use Python macros in glyf dashboard YAML to add conditional logic, thresholds and reusable components that resolve before the HTML is rendered."
+---
+
 # Dashboard Macros
 
 Dashboard macros let YAML call Python functions that resolve into typed Glyf

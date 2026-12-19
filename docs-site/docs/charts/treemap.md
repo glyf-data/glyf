@@ -1,3 +1,9 @@
+---
+title: "Treemap from SQL"
+sidebar_label: "Treemap"
+description: "Draw a treemap from SQL with glyf: one rectangle per row, its area its value, clustered and coloured by an optional group."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Treemap

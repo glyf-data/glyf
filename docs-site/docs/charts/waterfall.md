@@ -1,3 +1,9 @@
+---
+title: "Waterfall Chart from SQL"
+sidebar_label: "Waterfall"
+description: "Draw a waterfall (bridge) chart from SQL with glyf: a bar per change, rising or falling from the running total, then a closing total bar."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Waterfall

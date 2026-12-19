@@ -1,3 +1,9 @@
+---
+title: "Line Chart from SQL"
+sidebar_label: "Line"
+description: "Draw a line chart from a SQL query or dbt model with glyf: one line per color value, for trends over time. Example .ggsql file and rendered output."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Line

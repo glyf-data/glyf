@@ -1,3 +1,9 @@
+---
+title: "Sankey Diagram from SQL"
+sidebar_label: "Sankey"
+description: "Draw a sankey diagram from SQL with glyf: flows between stages, one band per source and target pair, as wide as its value."
+---
+
 import ChartTypeCard from '@site/src/components/ChartTypeCard';
 
 # Sankey

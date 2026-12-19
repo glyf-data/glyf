@@ -1,3 +1,9 @@
+---
+title: "Example dbt Dashboards"
+sidebar_label: "Examples Gallery"
+description: "Example dbt projects with glyf charts and dashboards: executive, sales, product analytics and finance, each with source code and a live rendered dashboard."
+---
+
 import Link from '@docusaurus/Link';
 
 # Examples Gallery

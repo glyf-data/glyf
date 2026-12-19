@@ -71,6 +71,7 @@ const sidebars = {
     ]),
     group('Resources', [
       doc('resources/support', 'lifebuoy'),
+      doc('resources/faq', 'help'),
       doc('resources/troubleshooting', 'alert'),
       doc('resources/community', 'users'),
       doc('resources/roadmap', 'map'),

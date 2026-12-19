@@ -1,3 +1,9 @@
+---
+title: "glyf Project Structure"
+sidebar_label: "Project Structure"
+description: "How a glyf project is laid out: a normal dbt project plus glyf.yml, visualisations/*.ggsql chart files, dashboards/*.yml, and generated output in target/glyf."
+---
+
 # Project Structure
 
 A glyf project is a normal dbt project with chart and dashboard files added.

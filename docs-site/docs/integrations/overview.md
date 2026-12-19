@@ -1,3 +1,7 @@
+---
+description: "Ways to use glyf with other tools: GitHub Actions, static hosting, S3-compatible storage, embedded analytics in your own app, and an MCP server for AI agents."
+---
+
 # Integrations
 
 `glyf` produces files, so integrations should stay simple: run the CLI, collect the generated site, and publish the static output.

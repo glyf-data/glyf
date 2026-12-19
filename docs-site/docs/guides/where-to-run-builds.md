@@ -1,3 +1,7 @@
+---
+description: "glyf build pulls chart query results to the machine that runs it. How to choose between a laptop, a CI runner or a private runner, and build per audience."
+---
+
 # Where to Run Builds
 
 `dbt run` executes inside the warehouse: the SQL goes in, the tables stay

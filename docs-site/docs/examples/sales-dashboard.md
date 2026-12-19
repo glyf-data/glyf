@@ -1,3 +1,9 @@
+---
+title: "Example: Sales Dashboard from dbt"
+sidebar_label: "Sales Dashboard"
+description: "A sales performance dashboard built with glyf from dbt models: monthly revenue, channel mix, regional sales and a revenue map."
+---
+
 import Link from '@docusaurus/Link';
 
 # Sales Dashboard
